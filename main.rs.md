@@ -6,29 +6,29 @@ The `main.rs` file is the most simplistic file in this project, as it's designed
 ## The Optimizer
 It first calls the `optimizer` which formats the raw text into a formatted, flattened list that separates each important word/char into their own element in the list
 ```custom
-int i = 0 ;
-int y = 0 ;
+int i = 1 ;
+int y = 2 ;
 ```
 and
 ```custom
-int i=0;
-int y=0;
+int i=1;
+int y=2;
 ```
 would both become
 ```rust
-vec!["int", "i", "=", "0", ";", "int", "y", "=", "0", ";"]
+vec!["int", "i", "=", "1", ";", "int", "y", "=", "2", ";"]
 ```
 ## The Tokenizer
 The output from the `optimizer` (the flattened, formatted list) is given to the `tokenizer` to convert the script into a series of tokens.  
 So the above would become
 ```txt
-╭──────────────────────────────────╮
-│ Declaration                      │    |
-│ name: i                          │    |
-│ location: {first slot in memory} │ -> |
-│ data type: Integer               │    |
-│ value: Integer(CONST(3))         │
-╰──────────────────────────────────╯
+╭──────────────────────────────────╮    ╭───────────────────────────────────╮
+│ Declaration                      │    │ Declaration                       │
+│ name: i                          │    │ name: y                           │
+│ location: {first slot in memory} │ -> │ location: {second slot in memory} │
+│ data type: Integer               │    │ data type: Integer                │
+│ value: Integer(CONST(1))         │    │ value: Integer(CONST(2))          │
+╰──────────────────────────────────╯    ╰───────────────────────────────────╯
 ```
 
 ## The Assembler
