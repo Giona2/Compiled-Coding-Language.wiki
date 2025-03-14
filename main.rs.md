@@ -22,13 +22,13 @@ vec!["int", "i", "=", "0", ";", "int", "y", "=", "0", ";"]
 The output from the `optimizer` (the flattened, formatted list) is given to the `tokenizer` to convert the script into a series of tokens.  
 So the above would become
 ```txt
-____________________________________
-| Declaration                      |    |
-| name: i                          |    |
-| location: {first slot in memory} | -> |
-| data type: Integer               |    |
-| value: Integer(CONST(3))         |
-------------------------------------
+╭──────────────────────────────────╮
+│ Declaration                      │    |
+│ name: i                          │    |
+│ location: {first slot in memory} │ -> |
+│ data type: Integer               │    |
+│ value: Integer(CONST(3))         │
+╰──────────────────────────────────╯
 ```
 
 ## The Assembler
